@@ -1,0 +1,2167 @@
+﻿{
+  "GeneratedAt": "2026-11-14 15:57:11",
+  "Summary": {
+    "EntityCount": 9,
+    "AttributeCount": 161,
+    "EdgeCount": 195,
+    "Density": 0.13457556935817805,
+    "AverageEntityDegree": 21.666666666666668,
+    "AverageAttributeDegree": 1.2111801242236024,
+    "ComponentCount": 3,
+    "LargestComponentSize": 4,
+    "CommunityCount": 4,
+    "HubAttributeCount": 1,
+    "TopHubs": [
+      {
+        "Id": 58,
+        "Name": "C6H13NO2",
+        "Category": "formula",
+        "Degree": 4,
+        "Idf": 0.44715803134221915,
+        "IsHub": true,
+        "Score": 0.44715803134221915
+      },
+      {
+        "Id": 25,
+        "Name": "Acetylsalicylate",
+        "Category": "name",
+        "Degree": 3,
+        "Idf": 0.5118833609788743,
+        "IsHub": false,
+        "Score": 0.5118833609788743
+      },
+      {
+        "Id": 27,
+        "Name": "50-78-2",
+        "Category": "cas",
+        "Degree": 3,
+        "Idf": 0.5118833609788743,
+        "IsHub": false,
+        "Score": 0.5118833609788743
+      },
+      {
+        "Id": 26,
+        "Name": "C9H8O4",
+        "Category": "formula",
+        "Degree": 3,
+        "Idf": 0.5118833609788743,
+        "IsHub": false,
+        "Score": 0.5118833609788743
+      },
+      {
+        "Id": 24,
+        "Name": "2-Acetoxybenzenecarboxylic acid",
+        "Category": "name",
+        "Degree": 3,
+        "Idf": 0.5118833609788743,
+        "IsHub": false,
+        "Score": 0.5118833609788743
+      },
+      {
+        "Id": 23,
+        "Name": "acetylsalicylic acid",
+        "Category": "name",
+        "Degree": 3,
+        "Idf": 0.5118833609788743,
+        "IsHub": false,
+        "Score": 0.5118833609788743
+      },
+      {
+        "Id": 22,
+        "Name": "Aspirin",
+        "Category": "name",
+        "Degree": 3,
+        "Idf": 0.5118833609788743,
+        "IsHub": false,
+        "Score": 0.5118833609788743
+      },
+      {
+        "Id": 63,
+        "Name": "C00001377",
+        "Category": "knapsack",
+        "Degree": 2,
+        "Idf": 0.6020599913279623,
+        "IsHub": false,
+        "Score": 0.6020599913279623
+      },
+      {
+        "Id": 35,
+        "Name": "2-(ACETYLOXY)benzoIC ACID",
+        "Category": "name",
+        "Degree": 2,
+        "Idf": 0.6020599913279623,
+        "IsHub": false,
+        "Score": 0.6020599913279623
+      },
+      {
+        "Id": 37,
+        "Name": "ASA",
+        "Category": "name",
+        "Degree": 2,
+        "Idf": 0.6020599913279623,
+        "IsHub": false,
+        "Score": 0.6020599913279623
+      }
+    ]
+  },
+  "AliasGroups": [
+    {
+      "Members": [
+        0,
+        1,
+        2
+      ],
+      "Names": [
+        "aspirin@chebi",
+        "aspirin@hmdb",
+        "aspirin@kegg"
+      ],
+      "CanonicalName": "aspirin@hmdb",
+      "CanonicalLanguage": "en",
+      "Confidence": 0.5339841148209744,
+      "Pairwise": [
+        {
+          "Query": "aspirin@chebi",
+          "Target": "aspirin@hmdb",
+          "EntityAId": 0,
+          "EntityBId": 1,
+          "Metrics": {
+            "jaccard": 0.31881813174101115,
+            "cosine": 0.5104213766808412,
+            "adamicadar": 0.687868181073639,
+            "inclusion": 0.7115705354300134,
+            "name": 0.8025000000000001
+          },
+          "MetricWeights": {
+            "jaccard": 0.3555555555555556,
+            "cosine": 0.2,
+            "adamicadar": 0.24444444444444446,
+            "inclusion": 0.11111111111111113,
+            "name": 0.0888888888888889
+          },
+          "CategoryScores": {
+            "id": 0,
+            "name": 0.3212042686128361,
+            "formula": 1,
+            "kegg": 1,
+            "hmdb": 0,
+            "cas": 1,
+            "pubchem": 0,
+            "chebi": 0
+          },
+          "SharedAttributes": [
+            "2-(ACETYLOXY)benzoIC ACID",
+            "ASA",
+            "Salicylic acid acetate",
+            "C01405",
+            "acetylsalicylic acid",
+            "2-Acetoxybenzenecarboxylic acid",
+            "Acetylsalicylate",
+            "Aspirin",
+            "C9H8O4",
+            "50-78-2"
+          ],
+          "SharedAttributeIds": [
+            35,
+            37,
+            38,
+            39,
+            23,
+            24,
+            25,
+            22,
+            26,
+            27
+          ],
+          "CommonNeighbors": 10,
+          "DegreeA": 13,
+          "DegreeB": 23,
+          "Score": 0.5339841148209744,
+          "IsEquivalent": true,
+          "PValue": 1,
+          "ZScore": 0,
+          "Description": "aspirin@chebi \u003C=\u003E aspirin@hmdb: score=0.5340, shared=10 (deg 13/23), equivalent=True"
+        },
+        {
+          "Query": "aspirin@chebi",
+          "Target": "aspirin@kegg",
+          "EntityAId": 0,
+          "EntityBId": 2,
+          "Metrics": {
+            "jaccard": 0.24098335508641305,
+            "cosine": 0.38850854328221607,
+            "adamicadar": 0.5255575909597691,
+            "inclusion": 0.3988376124957869,
+            "name": 0.7833333333333334
+          },
+          "MetricWeights": {
+            "jaccard": 0.3555555555555556,
+            "cosine": 0.2,
+            "adamicadar": 0.24444444444444446,
+            "inclusion": 0.11111111111111113,
+            "name": 0.0888888888888889
+          },
+          "CategoryScores": {
+            "id": 0,
+            "name": 0.44568992677771085,
+            "formula": 1,
+            "kegg": 0,
+            "hmdb": 0,
+            "cas": 1,
+            "pubchem": 0,
+            "chebi": 0,
+            "chembl": 0,
+            "pdb": 0,
+            "3dmet": 0,
+            "nikkaji": 0
+          },
+          "SharedAttributes": [
+            "acetylsalicylic acid",
+            "2-Acetoxybenzenecarboxylic acid",
+            "Acetylsalicylate",
+            "Aspirin",
+            "C9H8O4",
+            "50-78-2"
+          ],
+          "SharedAttributeIds": [
+            23,
+            24,
+            25,
+            22,
+            26,
+            27
+          ],
+          "CommonNeighbors": 6,
+          "DegreeA": 13,
+          "DegreeB": 13,
+          "Score": 0.4057992326064952,
+          "IsEquivalent": true,
+          "PValue": 1,
+          "ZScore": 0,
+          "Description": "aspirin@chebi \u003C=\u003E aspirin@kegg: score=0.4058, shared=6 (deg 13/13), equivalent=True"
+        },
+        {
+          "Query": "aspirin@hmdb",
+          "Target": "aspirin@kegg",
+          "EntityAId": 1,
+          "EntityBId": 2,
+          "Metrics": {
+            "jaccard": 0.18926915858362284,
+            "cosine": 0.333313358200807,
+            "adamicadar": 0.5801400693947704,
+            "inclusion": 0.4526330761211142,
+            "name": 0.7563636363636363
+          },
+          "MetricWeights": {
+            "jaccard": 0.3555555555555556,
+            "cosine": 0.2,
+            "adamicadar": 0.24444444444444446,
+            "inclusion": 0.11111111111111113,
+            "name": 0.0888888888888889
+          },
+          "CategoryScores": {
+            "id": 0,
+            "name": 0.18188429833464048,
+            "formula": 1,
+            "cas": 1,
+            "kegg": 0,
+            "pubchem": 0,
+            "chebi": 1,
+            "chembl": 0,
+            "pdb": 0,
+            "3dmet": 0,
+            "nikkaji": 0
+          },
+          "SharedAttributes": [
+            "ChEBI:15365",
+            "Aspirin",
+            "2-Acetoxybenzenecarboxylic acid",
+            "Acetylsalicylate",
+            "acetylsalicylic acid",
+            "C9H8O4",
+            "50-78-2"
+          ],
+          "SharedAttributeIds": [
+            29,
+            22,
+            24,
+            25,
+            23,
+            26,
+            27
+          ],
+          "CommonNeighbors": 7,
+          "DegreeA": 23,
+          "DegreeB": 13,
+          "Score": 0.3932952766788405,
+          "IsEquivalent": true,
+          "PValue": 1,
+          "ZScore": 0,
+          "Description": "aspirin@hmdb \u003C=\u003E aspirin@kegg: score=0.3933, shared=7 (deg 23/13), equivalent=True"
+        }
+      ],
+      "Size": 3
+    },
+    {
+      "Members": [
+        5,
+        6
+      ],
+      "Names": [
+        "leucine@hmdb",
+        "leucine@kegg"
+      ],
+      "CanonicalName": "leucine@hmdb",
+      "CanonicalLanguage": "en",
+      "Confidence": 0.3896587235401411,
+      "Pairwise": [
+        {
+          "Query": "leucine@hmdb",
+          "Target": "leucine@kegg",
+          "EntityAId": 5,
+          "EntityBId": 6,
+          "Metrics": {
+            "jaccard": 0.1331253797844064,
+            "cosine": 0.27941172728857167,
+            "adamicadar": 0.6728800512522253,
+            "inclusion": 0.5120500746768438,
+            "name": 0.7320000000000001
+          },
+          "MetricWeights": {
+            "jaccard": 0.3555555555555556,
+            "cosine": 0.2,
+            "adamicadar": 0.24444444444444446,
+            "inclusion": 0.11111111111111113,
+            "name": 0.0888888888888889
+          },
+          "CategoryScores": {
+            "id": 0,
+            "name": 0.09781990183708027,
+            "formula": 1,
+            "cas": 1,
+            "knapsack": 1,
+            "kegg": 0,
+            "biocyc": 0,
+            "wikipedia": 0,
+            "pubchem": 0,
+            "chebi": 1,
+            "chembl": 0,
+            "pdb": 0,
+            "3dmet": 0,
+            "nikkaji": 0
+          },
+          "SharedAttributes": [
+            "L-Leucine",
+            "(2S)-alpha-2-Amino-4-methylvaleric acid",
+            "(2S)-alpha-Leucine",
+            "2-Amino-4-methylvaleric acid",
+            "61-90-5",
+            "C00001377",
+            "ChEBI:15603",
+            "C6H13NO2"
+          ],
+          "SharedAttributeIds": [
+            54,
+            56,
+            57,
+            55,
+            59,
+            63,
+            61,
+            58
+          ],
+          "CommonNeighbors": 8,
+          "DegreeA": 43,
+          "DegreeB": 14,
+          "Score": 0.3896587235401411,
+          "IsEquivalent": true,
+          "PValue": 1,
+          "ZScore": 0,
+          "Description": "leucine@hmdb \u003C=\u003E leucine@kegg: score=0.3897, shared=8 (deg 43/14), equivalent=True"
+        }
+      ],
+      "Size": 2
+    },
+    {
+      "Members": [
+        3,
+        4
+      ],
+      "Names": [
+        "isoleucine@hmdb",
+        "isoleucine@kegg"
+      ],
+      "CanonicalName": "isoleucine@hmdb",
+      "CanonicalLanguage": "en",
+      "Confidence": 0.37171563546969666,
+      "Pairwise": [
+        {
+          "Query": "isoleucine@hmdb",
+          "Target": "isoleucine@kegg",
+          "EntityAId": 3,
+          "EntityBId": 4,
+          "Metrics": {
+            "jaccard": 0.07959699214371636,
+            "cosine": 0.24020089545792453,
+            "adamicadar": 0.6014291166035556,
+            "inclusion": 0.7001477529383676,
+            "name": 0.7938461538461539
+          },
+          "MetricWeights": {
+            "jaccard": 0.3555555555555556,
+            "cosine": 0.2,
+            "adamicadar": 0.24444444444444446,
+            "inclusion": 0.11111111111111113,
+            "name": 0.0888888888888889
+          },
+          "CategoryScores": {
+            "id": 0,
+            "name": 0.03564586118584143,
+            "formula": 1,
+            "cas": 1,
+            "smiles": 0,
+            "inchi": 0,
+            "inchikey": 0,
+            "knapsack": 1,
+            "kegg": 0,
+            "biocyc": 0,
+            "wikipedia": 0,
+            "pubchem": 0,
+            "chebi": 1
+          },
+          "SharedAttributes": [
+            "L-Isoleucine",
+            "2-Amino-3-methylvaleric acid",
+            "73-32-5",
+            "C00001374",
+            "ChEBI:17191",
+            "C6H13NO2"
+          ],
+          "SharedAttributeIds": [
+            103,
+            104,
+            105,
+            108,
+            107,
+            58
+          ],
+          "CommonNeighbors": 6,
+          "DegreeA": 58,
+          "DegreeB": 8,
+          "Score": 0.37171563546969666,
+          "IsEquivalent": true,
+          "PValue": 1,
+          "ZScore": 0,
+          "Description": "isoleucine@hmdb \u003C=\u003E isoleucine@kegg: score=0.3717, shared=6 (deg 58/8), equivalent=True"
+        }
+      ],
+      "Size": 2
+    },
+    {
+      "Members": [
+        7,
+        8
+      ],
+      "Names": [
+        "water@chebi",
+        "water@kegg"
+      ],
+      "CanonicalName": "water@chebi",
+      "CanonicalLanguage": "en",
+      "Confidence": 0.22626171004686926,
+      "Pairwise": [
+        {
+          "Query": "water@chebi",
+          "Target": "water@kegg",
+          "EntityAId": 7,
+          "EntityBId": 8,
+          "Metrics": {
+            "jaccard": 0.07858596259661721,
+            "cosine": 0.1458471725230135,
+            "adamicadar": 0.35401293853590227,
+            "inclusion": 0.1520602681255722,
+            "name": 0.7393333333333334
+          },
+          "MetricWeights": {
+            "jaccard": 0.3555555555555556,
+            "cosine": 0.2,
+            "adamicadar": 0.24444444444444446,
+            "inclusion": 0.11111111111111113,
+            "name": 0.0888888888888889
+          },
+          "CategoryScores": {
+            "id": 0,
+            "formula": 0,
+            "name": 0.10316459382806781,
+            "kegg": 0,
+            "hmdb": 0,
+            "cas": 1,
+            "pubchem": 0,
+            "chebi": 0,
+            "chembl": 0,
+            "pdb": 0,
+            "3dmet": 0,
+            "nikkaji": 0
+          },
+          "SharedAttributes": [
+            "water",
+            "7732-18-5"
+          ],
+          "SharedAttributeIds": [
+            2,
+            3
+          ],
+          "CommonNeighbors": 2,
+          "DegreeA": 12,
+          "DegreeB": 11,
+          "Score": 0.22626171004686926,
+          "IsEquivalent": true,
+          "PValue": 1,
+          "ZScore": 0,
+          "Description": "water@chebi \u003C=\u003E water@kegg: score=0.2263, shared=2 (deg 12/11), equivalent=True"
+        }
+      ],
+      "Size": 2
+    }
+  ],
+  "Ontology": [
+    {
+      "SubjectId": 0,
+      "ObjectId": 1,
+      "SubjectName": "aspirin@chebi",
+      "ObjectName": "aspirin@hmdb",
+      "RelationType": 0,
+      "Inclusion": 0.7692307692307693,
+      "Jaccard": 0.31881813174101115,
+      "Confidence": 0.5440244504858902,
+      "SharedAttributes": [
+        "2-(ACETYLOXY)benzoIC ACID",
+        "ASA",
+        "Salicylic acid acetate",
+        "C01405",
+        "acetylsalicylic acid",
+        "2-Acetoxybenzenecarboxylic acid",
+        "Acetylsalicylate",
+        "Aspirin",
+        "C9H8O4",
+        "50-78-2"
+      ],
+      "Description": "aspirin@chebi IsA aspirin@hmdb (inclusion=0.769, jaccard=0.319)"
+    },
+    {
+      "SubjectId": 4,
+      "ObjectId": 3,
+      "SubjectName": "isoleucine@kegg",
+      "ObjectName": "isoleucine@hmdb",
+      "RelationType": 0,
+      "Inclusion": 0.75,
+      "Jaccard": 0.07959699214371636,
+      "Confidence": 0.4147984960718582,
+      "SharedAttributes": [
+        "L-Isoleucine",
+        "2-Amino-3-methylvaleric acid",
+        "73-32-5",
+        "C00001374",
+        "ChEBI:17191",
+        "C6H13NO2"
+      ],
+      "Description": "isoleucine@kegg IsA isoleucine@hmdb (inclusion=0.750, jaccard=0.080)"
+    },
+    {
+      "SubjectId": 1,
+      "ObjectId": 2,
+      "SubjectName": "aspirin@hmdb",
+      "ObjectName": "aspirin@kegg",
+      "RelationType": 2,
+      "Inclusion": 0.5384615384615384,
+      "Jaccard": 0.18926915858362284,
+      "Confidence": 0.3638653485225806,
+      "SharedAttributes": [
+        "ChEBI:15365",
+        "Aspirin",
+        "2-Acetoxybenzenecarboxylic acid",
+        "Acetylsalicylate",
+        "acetylsalicylic acid",
+        "C9H8O4",
+        "50-78-2"
+      ],
+      "Description": "aspirin@hmdb RelatedTo aspirin@kegg (inclusion=0.538, jaccard=0.189)"
+    },
+    {
+      "SubjectId": 5,
+      "ObjectId": 6,
+      "SubjectName": "leucine@hmdb",
+      "ObjectName": "leucine@kegg",
+      "RelationType": 2,
+      "Inclusion": 0.5714285714285714,
+      "Jaccard": 0.1331253797844064,
+      "Confidence": 0.3522769756064889,
+      "SharedAttributes": [
+        "L-Leucine",
+        "(2S)-alpha-2-Amino-4-methylvaleric acid",
+        "(2S)-alpha-Leucine",
+        "2-Amino-4-methylvaleric acid",
+        "61-90-5",
+        "C00001377",
+        "ChEBI:15603",
+        "C6H13NO2"
+      ],
+      "Description": "leucine@hmdb RelatedTo leucine@kegg (inclusion=0.571, jaccard=0.133)"
+    },
+    {
+      "SubjectId": 0,
+      "ObjectId": 2,
+      "SubjectName": "aspirin@chebi",
+      "ObjectName": "aspirin@kegg",
+      "RelationType": 2,
+      "Inclusion": 0.46153846153846156,
+      "Jaccard": 0.24098335508641305,
+      "Confidence": 0.3512609083124373,
+      "SharedAttributes": [
+        "acetylsalicylic acid",
+        "2-Acetoxybenzenecarboxylic acid",
+        "Acetylsalicylate",
+        "Aspirin",
+        "C9H8O4",
+        "50-78-2"
+      ],
+      "Description": "aspirin@chebi RelatedTo aspirin@kegg (inclusion=0.462, jaccard=0.241)"
+    }
+  ],
+  "NodeScores": [
+    {
+      "EntityId": 0,
+      "Name": "aspirin@chebi",
+      "Degree": 13,
+      "PageRank": 0.11640021386784319,
+      "Betweenness": 0,
+      "ComponentId": 0,
+      "CommunityId": 1
+    },
+    {
+      "EntityId": 1,
+      "Name": "aspirin@hmdb",
+      "Degree": 23,
+      "PageRank": 0.12477792916733166,
+      "Betweenness": 0,
+      "ComponentId": 0,
+      "CommunityId": 1
+    },
+    {
+      "EntityId": 2,
+      "Name": "aspirin@kegg",
+      "Degree": 13,
+      "PageRank": 0.09215519029815855,
+      "Betweenness": 0,
+      "ComponentId": 0,
+      "CommunityId": 1
+    },
+    {
+      "EntityId": 3,
+      "Name": "isoleucine@hmdb",
+      "Degree": 58,
+      "PageRank": 0.10202406914936615,
+      "Betweenness": 0,
+      "ComponentId": 1,
+      "CommunityId": 4
+    },
+    {
+      "EntityId": 4,
+      "Name": "isoleucine@kegg",
+      "Degree": 8,
+      "PageRank": 0.10202406914936615,
+      "Betweenness": 0,
+      "ComponentId": 1,
+      "CommunityId": 4
+    },
+    {
+      "EntityId": 5,
+      "Name": "leucine@hmdb",
+      "Degree": 43,
+      "PageRank": 0.12019815307285603,
+      "Betweenness": 0,
+      "ComponentId": 1,
+      "CommunityId": 5
+    },
+    {
+      "EntityId": 6,
+      "Name": "leucine@kegg",
+      "Degree": 14,
+      "PageRank": 0.12019815307285603,
+      "Betweenness": 0,
+      "ComponentId": 1,
+      "CommunityId": 5
+    },
+    {
+      "EntityId": 7,
+      "Name": "water@chebi",
+      "Degree": 12,
+      "PageRank": 0.1111111111111111,
+      "Betweenness": 0,
+      "ComponentId": 2,
+      "CommunityId": 7
+    },
+    {
+      "EntityId": 8,
+      "Name": "water@kegg",
+      "Degree": 11,
+      "PageRank": 0.1111111111111111,
+      "Betweenness": 0,
+      "ComponentId": 2,
+      "CommunityId": 7
+    }
+  ],
+  "Hubs": [
+    {
+      "Id": 58,
+      "Name": "C6H13NO2",
+      "Category": "formula",
+      "Degree": 4,
+      "Idf": 0.44715803134221915,
+      "IsHub": true,
+      "Score": 0.44715803134221915
+    },
+    {
+      "Id": 25,
+      "Name": "Acetylsalicylate",
+      "Category": "name",
+      "Degree": 3,
+      "Idf": 0.5118833609788743,
+      "IsHub": false,
+      "Score": 0.5118833609788743
+    },
+    {
+      "Id": 27,
+      "Name": "50-78-2",
+      "Category": "cas",
+      "Degree": 3,
+      "Idf": 0.5118833609788743,
+      "IsHub": false,
+      "Score": 0.5118833609788743
+    },
+    {
+      "Id": 26,
+      "Name": "C9H8O4",
+      "Category": "formula",
+      "Degree": 3,
+      "Idf": 0.5118833609788743,
+      "IsHub": false,
+      "Score": 0.5118833609788743
+    },
+    {
+      "Id": 24,
+      "Name": "2-Acetoxybenzenecarboxylic acid",
+      "Category": "name",
+      "Degree": 3,
+      "Idf": 0.5118833609788743,
+      "IsHub": false,
+      "Score": 0.5118833609788743
+    },
+    {
+      "Id": 23,
+      "Name": "acetylsalicylic acid",
+      "Category": "name",
+      "Degree": 3,
+      "Idf": 0.5118833609788743,
+      "IsHub": false,
+      "Score": 0.5118833609788743
+    },
+    {
+      "Id": 22,
+      "Name": "Aspirin",
+      "Category": "name",
+      "Degree": 3,
+      "Idf": 0.5118833609788743,
+      "IsHub": false,
+      "Score": 0.5118833609788743
+    },
+    {
+      "Id": 63,
+      "Name": "C00001377",
+      "Category": "knapsack",
+      "Degree": 2,
+      "Idf": 0.6020599913279623,
+      "IsHub": false,
+      "Score": 0.6020599913279623
+    },
+    {
+      "Id": 35,
+      "Name": "2-(ACETYLOXY)benzoIC ACID",
+      "Category": "name",
+      "Degree": 2,
+      "Idf": 0.6020599913279623,
+      "IsHub": false,
+      "Score": 0.6020599913279623
+    },
+    {
+      "Id": 37,
+      "Name": "ASA",
+      "Category": "name",
+      "Degree": 2,
+      "Idf": 0.6020599913279623,
+      "IsHub": false,
+      "Score": 0.6020599913279623
+    }
+  ],
+  "Recommendations": [
+    {
+      "EntityId": 0,
+      "AttributeId": -1,
+      "Name": "aspirin@chebi",
+      "Category": "",
+      "Score": 0.5516059099521738,
+      "SharedAttributeCount": 10,
+      "SharedAttributes": [
+        "2-(ACETYLOXY)benzoIC ACID",
+        "ASA",
+        "Salicylic acid acetate",
+        "C01405",
+        "Aspirin",
+        "2-Acetoxybenzenecarboxylic acid",
+        "Acetylsalicylate",
+        "acetylsalicylic acid",
+        "C9H8O4",
+        "50-78-2"
+      ],
+      "Reason": "shared rare attributes",
+      "IsEntity": true
+    },
+    {
+      "EntityId": 2,
+      "AttributeId": -1,
+      "Name": "aspirin@kegg",
+      "Category": "",
+      "Score": 0.4274635595531031,
+      "SharedAttributeCount": 7,
+      "SharedAttributes": [
+        "ChEBI:15365",
+        "Aspirin",
+        "2-Acetoxybenzenecarboxylic acid",
+        "Acetylsalicylate",
+        "acetylsalicylic acid",
+        "C9H8O4",
+        "50-78-2"
+      ],
+      "Reason": "shared rare attributes",
+      "IsEntity": true
+    },
+    {
+      "EntityId": 6,
+      "AttributeId": -1,
+      "Name": "leucine@kegg",
+      "Category": "",
+      "Score": 0.44907138756588594,
+      "SharedAttributeCount": 8,
+      "SharedAttributes": [
+        "L-Leucine",
+        "(2S)-alpha-2-Amino-4-methylvaleric acid",
+        "(2S)-alpha-Leucine",
+        "2-Amino-4-methylvaleric acid",
+        "61-90-5",
+        "C00001377",
+        "ChEBI:15603",
+        "C6H13NO2"
+      ],
+      "Reason": "shared rare attributes",
+      "IsEntity": true
+    },
+    {
+      "EntityId": 3,
+      "AttributeId": -1,
+      "Name": "isoleucine@hmdb",
+      "Category": "",
+      "Score": 0.10499967698421642,
+      "SharedAttributeCount": 1,
+      "SharedAttributes": [
+        "C6H13NO2"
+      ],
+      "Reason": "shared rare attributes",
+      "IsEntity": true
+    },
+    {
+      "EntityId": 4,
+      "AttributeId": -1,
+      "Name": "isoleucine@kegg",
+      "Category": "",
+      "Score": 0.09839336368629811,
+      "SharedAttributeCount": 1,
+      "SharedAttributes": [
+        "C6H13NO2"
+      ],
+      "Reason": "shared rare attributes",
+      "IsEntity": true
+    },
+    {
+      "EntityId": 5,
+      "AttributeId": -1,
+      "Name": "leucine@hmdb",
+      "Category": "",
+      "Score": 0.44907138756588594,
+      "SharedAttributeCount": 8,
+      "SharedAttributes": [
+        "L-Leucine",
+        "2-Amino-4-methylvaleric acid",
+        "(2S)-alpha-2-Amino-4-methylvaleric acid",
+        "(2S)-alpha-Leucine",
+        "61-90-5",
+        "ChEBI:15603",
+        "C00001377",
+        "C6H13NO2"
+      ],
+      "Reason": "shared rare attributes",
+      "IsEntity": true
+    },
+    {
+      "EntityId": 4,
+      "AttributeId": -1,
+      "Name": "isoleucine@kegg",
+      "Category": "",
+      "Score": 0.1222596895762279,
+      "SharedAttributeCount": 1,
+      "SharedAttributes": [
+        "C6H13NO2"
+      ],
+      "Reason": "shared rare attributes",
+      "IsEntity": true
+    },
+    {
+      "EntityId": 3,
+      "AttributeId": -1,
+      "Name": "isoleucine@hmdb",
+      "Category": "",
+      "Score": 0.09317406661112823,
+      "SharedAttributeCount": 1,
+      "SharedAttributes": [
+        "C6H13NO2"
+      ],
+      "Reason": "shared rare attributes",
+      "IsEntity": true
+    },
+    {
+      "EntityId": 1,
+      "AttributeId": -1,
+      "Name": "aspirin@hmdb",
+      "Category": "",
+      "Score": 0.5516059099521738,
+      "SharedAttributeCount": 10,
+      "SharedAttributes": [
+        "2-(ACETYLOXY)benzoIC ACID",
+        "ASA",
+        "Salicylic acid acetate",
+        "C01405",
+        "acetylsalicylic acid",
+        "2-Acetoxybenzenecarboxylic acid",
+        "Acetylsalicylate",
+        "Aspirin",
+        "C9H8O4",
+        "50-78-2"
+      ],
+      "Reason": "shared rare attributes",
+      "IsEntity": true
+    },
+    {
+      "EntityId": 2,
+      "AttributeId": -1,
+      "Name": "aspirin@kegg",
+      "Category": "",
+      "Score": 0.41721280466813504,
+      "SharedAttributeCount": 6,
+      "SharedAttributes": [
+        "acetylsalicylic acid",
+        "2-Acetoxybenzenecarboxylic acid",
+        "Acetylsalicylate",
+        "Aspirin",
+        "C9H8O4",
+        "50-78-2"
+      ],
+      "Reason": "shared rare attributes",
+      "IsEntity": true
+    },
+    {
+      "EntityId": 8,
+      "AttributeId": -1,
+      "Name": "water@kegg",
+      "Category": "",
+      "Score": 0.22830831129202522,
+      "SharedAttributeCount": 2,
+      "SharedAttributes": [
+        "water",
+        "7732-18-5"
+      ],
+      "Reason": "shared rare attributes",
+      "IsEntity": true
+    }
+  ],
+  "Edges": [
+    {
+      "Source": "aspirin@chebi",
+      "Target": "ChEBI:15365",
+      "Category": "id",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@chebi",
+      "Target": "acetylsalicylic acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@chebi",
+      "Target": "2-(ACETYLOXY)benzoIC ACID",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@chebi",
+      "Target": "2-Acetoxybenzenecarboxylic acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@chebi",
+      "Target": "2-acetoxybenzoic acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@chebi",
+      "Target": "Acetylsalicylate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@chebi",
+      "Target": "ASA",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@chebi",
+      "Target": "Aspirin",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@chebi",
+      "Target": "Salicylic acid acetate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@chebi",
+      "Target": "C9H8O4",
+      "Category": "formula",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@chebi",
+      "Target": "C01405",
+      "Category": "kegg",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@chebi",
+      "Target": "HMDB0001879",
+      "Category": "hmdb",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@chebi",
+      "Target": "50-78-2",
+      "Category": "cas",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@hmdb",
+      "Target": "HMDB0001879",
+      "Category": "id",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@hmdb",
+      "Target": "Aspirin",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@hmdb",
+      "Target": "2-(ACETYLOXY)benzoIC ACID",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@hmdb",
+      "Target": "2-Acetoxybenzenecarboxylic acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@hmdb",
+      "Target": "Acetylsalicylate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@hmdb",
+      "Target": "ASA",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@hmdb",
+      "Target": "Easprin",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@hmdb",
+      "Target": "Durlaza",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@hmdb",
+      "Target": "Aspalon",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@hmdb",
+      "Target": "acetylsalicylic acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@hmdb",
+      "Target": "Salicylic acid acetate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@hmdb",
+      "Target": "Acetyonyl",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@hmdb",
+      "Target": "Acetosal",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@hmdb",
+      "Target": "Ecolen",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@hmdb",
+      "Target": "Persistin",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@hmdb",
+      "Target": "Rhodine",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@hmdb",
+      "Target": "Aloxiprimum",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@hmdb",
+      "Target": "Micristin",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@hmdb",
+      "Target": "C9H8O4",
+      "Category": "formula",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@hmdb",
+      "Target": "50-78-2",
+      "Category": "cas",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@hmdb",
+      "Target": "C01405",
+      "Category": "kegg",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@hmdb",
+      "Target": "PubChem:2244",
+      "Category": "pubchem",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@hmdb",
+      "Target": "ChEBI:15365",
+      "Category": "chebi",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@kegg",
+      "Target": "C01405",
+      "Category": "id",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@kegg",
+      "Target": "Aspirin",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@kegg",
+      "Target": "acetylsalicylic acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@kegg",
+      "Target": "2-Acetoxybenzenecarboxylic acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@kegg",
+      "Target": "Acetylsalicylate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@kegg",
+      "Target": "C9H8O4",
+      "Category": "formula",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@kegg",
+      "Target": "50-78-2",
+      "Category": "cas",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@kegg",
+      "Target": "PubChem:4594",
+      "Category": "pubchem",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@kegg",
+      "Target": "ChEBI:15365",
+      "Category": "chebi",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@kegg",
+      "Target": "CHEMBL25",
+      "Category": "chembl",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@kegg",
+      "Target": "AIN[PDBj]",
+      "Category": "pdb",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@kegg",
+      "Target": "3DMET:B00284",
+      "Category": "3dmet",
+      "Weight": 1
+    },
+    {
+      "Source": "aspirin@kegg",
+      "Target": "NIKKAJI:J2.300K",
+      "Category": "nikkaji",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "HMDB0000172",
+      "Category": "id",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "L-Isoleucine",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "(2S,3S)-2-amino-3-methylpentanoic acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "2-Amino-3-methylvaleric acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "alpha-Amino-beta-methylvaleric acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "I",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "Ile",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "ISOLEUCINE",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "(2S,3S)-2-Amino-3-methylpentanoate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "2-Amino-3-methylvalerate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "a-Amino-b-methylvalerate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "a-Amino-b-methylvaleric acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "alpha-Amino-beta-methylvalerate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "?-amino-?-methylvalerate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "?-amino-?-methylvaleric acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "(2S,3S)-2-Amino-3-methyl-pentanoate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "(2S,3S)-2-Amino-3-methyl-pentanoic acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "(2S,3S)-a-Amino-b-methyl-N-valerate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "(2S,3S)-a-Amino-b-methyl-N-valeric acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "(2S,3S)-a-Amino-b-methylvalerate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "(2S,3S)-a-Amino-b-methylvaleric acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "(2S,3S)-Alph-amino-beta-methylvalerate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "(2S,3S)-Alph-amino-beta-methylvaleric acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "(2S,3S)-alpha-Amino-beta-merthyl-N-valerate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "(2S,3S)-alpha-Amino-beta-merthyl-N-valeric acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "(2S,3S)-alpha-Amino-beta-merthylvalerate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "(2S,3S)-alpha-Amino-beta-merthylvaleric acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "(2S,3S)-alpha-Amino-beta-methyl-N-valerate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "(2S,3S)-alpha-Amino-beta-methyl-N-valeric acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "(2S,3S)-alpha-Amino-beta-methylvalerate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "(2S,3S)-alpha-Amino-beta-methylvaleric acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "(S)-Isoleucine",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "(S,S)-Isoleucine",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "2-Amino-3-methylpentanoate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "2-Amino-3-methylpentanoic acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "2S,3S-Isoleucine",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "Erythro-L-isoleucine",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "Iso-leucine",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "L-(\u002B)-Isoleucine",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "L-Ile",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "[S-(R*,r*)]-2-amino-3-methylpentanoate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "[S-(R*,r*)]-2-amino-3-methylpentanoic acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "Isoleucine, L-isomer",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "Alloisoleucine",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "Isoleucine, L isomer",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "L-Isomer isoleucine",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "2S-Amino-3S-methylpentanoate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "C6H13NO2",
+      "Category": "formula",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "73-32-5",
+      "Category": "cas",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "CC[C@H](C)[C@H](N)C(O)=O",
+      "Category": "smiles",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "InChI=1S/C6H13NO2/c1-3-4(2)5(7)6(8)9/h4-5H,3,7H2,1-2H3,(H,8,9)/t4-,5-/m0/s1",
+      "Category": "inchi",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "AGPKZVBTJJNPAG-WHFBIAKZSA-N",
+      "Category": "inchikey",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "C00001374",
+      "Category": "knapsack",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "C00407",
+      "Category": "kegg",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "ILE",
+      "Category": "biocyc",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "Isoleucine",
+      "Category": "wikipedia",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "PubChem:6306",
+      "Category": "pubchem",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@hmdb",
+      "Target": "ChEBI:17191",
+      "Category": "chebi",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@kegg",
+      "Target": "C00407",
+      "Category": "id",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@kegg",
+      "Target": "L-Isoleucine",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@kegg",
+      "Target": "2-Amino-3-methylvaleric acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@kegg",
+      "Target": "C6H13NO2",
+      "Category": "formula",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@kegg",
+      "Target": "73-32-5",
+      "Category": "cas",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@kegg",
+      "Target": "PubChem:3697",
+      "Category": "pubchem",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@kegg",
+      "Target": "ChEBI:17191",
+      "Category": "chebi",
+      "Weight": 1
+    },
+    {
+      "Source": "isoleucine@kegg",
+      "Target": "C00001374",
+      "Category": "knapsack",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "HMDB0000687",
+      "Category": "id",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "L-Leucine",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "(2S)-2-amino-4-methylpentanoic acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "(2S)-alpha-2-Amino-4-methylvaleric acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "(2S)-alpha-Leucine",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "(S)-(\u002B)-Leucine",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "(S)-Leucine",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "2-Amino-4-methylvaleric acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "L",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "L-Leucin",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "L-Leuzin",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "Leu",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "LEUCINE",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "(2S)-2-Amino-4-methylpentanoate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "(2S)-a-2-Amino-4-methylvalerate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "(2S)-a-2-Amino-4-methylvaleric acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "(2S)-alpha-2-Amino-4-methylvalerate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "(2S)-\uFFFD\uFFFD-2-amino-4-methylvalerate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "(2S)-\uFFFD\uFFFD-2-amino-4-methylvaleric acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "(2S)-a-Leucine",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "(2S)-\uFFFD\uFFFD-leucine",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "2-Amino-4-methylvalerate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "(S)-2-Amino-4-methylpentanoate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "(S)-2-Amino-4-methylpentanoic acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "(S)-2-Amino-4-methylvalerate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "(S)-2-Amino-4-methylvaleric acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "4-Methyl-L-norvaline",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "L-(\u002B)-Leucine",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "L-a-Aminoisocaproate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "L-a-Aminoisocaproic acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "L-alpha-Aminoisocaproate",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "L-alpha-Aminoisocaproic acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "Leucine, L-isomer",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "L-Isomer leucine",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "Leucine, L isomer",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "C6H13NO2",
+      "Category": "formula",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "61-90-5",
+      "Category": "cas",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "C00001377",
+      "Category": "knapsack",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "C00123",
+      "Category": "kegg",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "LEU",
+      "Category": "biocyc",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "Leucine",
+      "Category": "wikipedia",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "PubChem:6106",
+      "Category": "pubchem",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@hmdb",
+      "Target": "ChEBI:15603",
+      "Category": "chebi",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@kegg",
+      "Target": "C00123",
+      "Category": "id",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@kegg",
+      "Target": "L-Leucine",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@kegg",
+      "Target": "2-Amino-4-methylvaleric acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@kegg",
+      "Target": "(2S)-alpha-2-Amino-4-methylvaleric acid",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@kegg",
+      "Target": "(2S)-alpha-Leucine",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@kegg",
+      "Target": "C6H13NO2",
+      "Category": "formula",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@kegg",
+      "Target": "61-90-5",
+      "Category": "cas",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@kegg",
+      "Target": "PubChem:3423",
+      "Category": "pubchem",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@kegg",
+      "Target": "ChEBI:15603",
+      "Category": "chebi",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@kegg",
+      "Target": "CHEMBL291962",
+      "Category": "chembl",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@kegg",
+      "Target": "C00001377",
+      "Category": "knapsack",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@kegg",
+      "Target": "LEU[PDBj]",
+      "Category": "pdb",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@kegg",
+      "Target": "B00034",
+      "Category": "3dmet",
+      "Weight": 1
+    },
+    {
+      "Source": "leucine@kegg",
+      "Target": "J1.167C",
+      "Category": "nikkaji",
+      "Weight": 1
+    },
+    {
+      "Source": "water@chebi",
+      "Target": "CHEBI:15377",
+      "Category": "id",
+      "Weight": 1
+    },
+    {
+      "Source": "water@chebi",
+      "Target": "H2O",
+      "Category": "formula",
+      "Weight": 1
+    },
+    {
+      "Source": "water@chebi",
+      "Target": "water",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "water@chebi",
+      "Target": "[OH2]",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "water@chebi",
+      "Target": "oxidane",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "water@chebi",
+      "Target": "acqua",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "water@chebi",
+      "Target": "dihydridooxygen",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "water@chebi",
+      "Target": "dihydrogen oxide",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "water@chebi",
+      "Target": "hydrogen hydroxide",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "water@chebi",
+      "Target": "C00001",
+      "Category": "kegg",
+      "Weight": 1
+    },
+    {
+      "Source": "water@chebi",
+      "Target": "HMDB0002111",
+      "Category": "hmdb",
+      "Weight": 1
+    },
+    {
+      "Source": "water@chebi",
+      "Target": "7732-18-5",
+      "Category": "cas",
+      "Weight": 1
+    },
+    {
+      "Source": "water@kegg",
+      "Target": "C00001",
+      "Category": "id",
+      "Weight": 1
+    },
+    {
+      "Source": "water@kegg",
+      "Target": "H2O",
+      "Category": "name",
+      "Weight": 2
+    },
+    {
+      "Source": "water@kegg",
+      "Target": "water",
+      "Category": "name",
+      "Weight": 1
+    },
+    {
+      "Source": "water@kegg",
+      "Target": "7732-18-5",
+      "Category": "cas",
+      "Weight": 1
+    },
+    {
+      "Source": "water@kegg",
+      "Target": "PubChem:3303",
+      "Category": "pubchem",
+      "Weight": 1
+    },
+    {
+      "Source": "water@kegg",
+      "Target": "ChEBI:15377",
+      "Category": "chebi",
+      "Weight": 1
+    },
+    {
+      "Source": "water@kegg",
+      "Target": "CHEMBL1098659",
+      "Category": "chembl",
+      "Weight": 1
+    },
+    {
+      "Source": "water@kegg",
+      "Target": "HOH[PDBj]",
+      "Category": "pdb",
+      "Weight": 1
+    },
+    {
+      "Source": "water@kegg",
+      "Target": "O[PDBj]",
+      "Category": "pdb",
+      "Weight": 1
+    },
+    {
+      "Source": "water@kegg",
+      "Target": "3DMET:B01124",
+      "Category": "3dmet",
+      "Weight": 1
+    },
+    {
+      "Source": "water@kegg",
+      "Target": "NIKKAJI:J43.587B",
+      "Category": "nikkaji",
+      "Weight": 1
+    }
+  ]
+}

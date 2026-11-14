@@ -174,7 +174,7 @@ Public NotInheritable Class BipartiteViewAdapter
             .EntityPrior = AddressOf EntityPrior,
             .LanguagePrior = languagePrior,
             .PermutationIterations = 0,
-            .MinimumScore = 0.45,
+            .MinimumScore = 0.20,
             .MinimumSharedAttributes = 1,
             .MaxCandidates = 200000
         }

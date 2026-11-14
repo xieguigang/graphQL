@@ -53,7 +53,7 @@ Public Module SemanticFusion
     ''' <param name="threshold">Equivalence decision threshold.</param>
     Public Function CreateOptions(Optional categoryWeights As Dictionary(Of String, Double) = Nothing,
                                   Optional modelPath As String = Nothing,
-                                  Optional threshold As Double = 0.45,
+                                  Optional threshold As Double = 0.20,
                                   Optional useIdf As Boolean = True) As SimilarityOptions
         Dim options As SimilarityOptions = SimilarityOptions.CreateDefault()
 
@@ -103,7 +103,7 @@ Public Module SemanticFusion
         If total <= 0.0 Then Return Nothing
 
         Dim scale As Double = CDbl(weights.Count) / total
-        Dim result As New Dictionary(Of String, Double)(StringComparer.OrdinalIgnoreCase)()
+        Dim result As New Dictionary(Of String, Double)(StringComparer.OrdinalIgnoreCase)
 
         For Each item As KeyValuePair(Of String, Double) In weights
             result(item.Key) = std.Max(0.0, item.Value) * scale

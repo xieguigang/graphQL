@@ -51,6 +51,7 @@
 
 Imports graphQL
 Imports graphQL.Graph
+Imports Microsoft.VisualBasic.Data.NLP.Knowledge
 Imports Microsoft.VisualBasic.ApplicationServices.Debugging.Logging
 Imports Microsoft.VisualBasic.CommandLine.Reflection
 Imports Microsoft.VisualBasic.Linq
@@ -208,4 +209,182 @@ Public Module Query
 
         Return kb.Similar(x, y, weight.AsGeneric(Of Double)(env))
     End Function
+
+    ''' <summary>
+    ''' Explainable equivalence result: component metrics, per-field scores,
+    ''' shared attributes, p-value and the final decision.
+    ''' </summary>
+    <ExportAPI("similarity_detail")>
+    Public Function similarityDetail(kb As GraphModel, x As String, y As String,
+                                     <RListObjectArgument>
+                                     Optional weight As list = Nothing,
+                                     Optional threshold As Double = 0.20,
+                                     Optional env As Environment = Nothing) As Object
+
+        If kb Is Nothing Then
+            Return RInternal.debug.stop("the required knowledge database can not be nothing!", env)
+        End If
+
+        Dim detail As SimilarityDetail = KnowledgeSimilarity.SimilarDetail(
+            kb, x, y, weight.AsGeneric(Of Double)(env), Nothing, threshold)
+
+        Return DetailToList(detail)
+    End Function
+
+    Private Function DetailToList(detail As SimilarityDetail) As list
+        Dim metrics As New list With {.slots = New Dictionary(Of String, Object)}
+        Dim categories As New list With {.slots = New Dictionary(Of String, Object)}
+
+        For Each item In detail.Metrics
+            Call metrics.add(item.Key, item.Value)
+        Next
+        For Each item In detail.CategoryScores
+            Call categories.add(item.Key, item.Value)
+        Next
+
+        Return New list With {
+            .slots = New Dictionary(Of String, Object) From {
+                {"query", detail.Query},
+                {"target", detail.Target},
+                {"score", detail.Score},
+                {"equivalent", detail.IsEquivalent},
+                {"shared", detail.CommonNeighbors},
+                {"degree", New Integer() {detail.DegreeA, detail.DegreeB}},
+                {"pvalue", detail.PValue},
+                {"attributes", detail.SharedAttributes},
+                {"metrics", metrics},
+                {"categories", categories}
+            }
+        }
+    End Function
+
+    ''' <summary>Boolean equivalence decision at a configurable threshold.</summary>
+    <ExportAPI("is_equivalent")>
+    Public Function isEquivalent(kb As GraphModel, x As String, y As String,
+                                 Optional threshold As Double = 0.20) As Boolean
+        If kb Is Nothing Then Return False
+        Return KnowledgeSimilarity.IsEquivalent(kb, x, y, threshold)
+    End Function
+
+    ''' <summary>Top-N alias candidates for a knowledge term.</summary>
+    <ExportAPI("find_aliases")>
+    Public Function findAliases(kb As GraphModel, x As String,
+                                Optional topN As Integer = 20,
+                                <RListObjectArgument>
+                                Optional weight As list = Nothing,
+                                Optional env As Environment = Nothing) As Object
+        If kb Is Nothing Then
+            Return RInternal.debug.stop("the required knowledge database can not be nothing!", env)
+        End If
+
+        Dim found As List(Of SimilarityDetail) = KnowledgeSimilarity.FindAliases(
+            kb, x, topN, weight.AsGeneric(Of Double)(env))
+        Dim names(found.Count - 1) As String
+        Dim scores(found.Count - 1) As Double
+        Dim sharedCount(found.Count - 1) As Integer
+
+        For i As Integer = 0 To found.Count - 1
+            names(i) = found(i).Target
+            scores(i) = found(i).Score
+            sharedCount(i) = found(i).CommonNeighbors
+        Next
+
+        Return New list With {
+            .slots = New Dictionary(Of String, Object) From {
+                {"name", names},
+                {"score", scores},
+                {"shared", sharedCount}
+            }
+        }
+    End Function
+
+    ''' <summary>Discover alias groups with canonical names and confidence.</summary>
+    <ExportAPI("equivalent_groups")>
+    Public Function equivalentGroups(kb As GraphModel,
+                                     Optional threshold As Double = 0.20,
+                                     <RListObjectArgument>
+                                     Optional weight As list = Nothing,
+                                     Optional significance As Integer = 0,
+                                     Optional env As Environment = Nothing) As Object
+        If kb Is Nothing Then
+            Return RInternal.debug.stop("the required knowledge database can not be nothing!", env)
+        End If
+
+        Dim groups As List(Of AliasGroup) = KnowledgeSimilarity.EquivalentGroups(
+            kb, threshold, weight.AsGeneric(Of Double)(env), Nothing, significance)
+        Dim canonical(groups.Count - 1) As String
+        Dim sizes(groups.Count - 1) As Integer
+        Dim confidence(groups.Count - 1) As Double
+        Dim members(groups.Count - 1) As Object
+
+        For i As Integer = 0 To groups.Count - 1
+            canonical(i) = groups(i).CanonicalName
+            sizes(i) = groups(i).Size
+            confidence(i) = groups(i).Confidence
+            members(i) = groups(i).Names
+        Next
+
+        Return New list With {
+            .slots = New Dictionary(Of String, Object) From {
+                {"canonical", canonical},
+                {"size", sizes},
+                {"confidence", confidence},
+                {"members", members}
+            }
+        }
+    End Function
+
+    ''' <summary>Two-hop related entities / missing attributes.</summary>
+    <ExportAPI("recommend")>
+    Public Function recommend(kb As GraphModel, x As String,
+                              Optional topN As Integer = 20,
+                              Optional attributes As Boolean = False) As Object
+        If kb Is Nothing Then Return Nothing
+
+        Dim found As List(Of RecommendedLink) = KnowledgeSimilarity.Recommend(kb, x, topN, attributes)
+        Dim names(found.Count - 1) As String
+        Dim scores(found.Count - 1) As Double
+        Dim reasons(found.Count - 1) As String
+
+        For i As Integer = 0 To found.Count - 1
+            names(i) = found(i).Name
+            scores(i) = found(i).Score
+            reasons(i) = found(i).Reason
+        Next
+
+        Return New list With {
+            .slots = New Dictionary(Of String, Object) From {
+                {"name", names},
+                {"score", scores},
+                {"reason", reasons}
+            }
+        }
+    End Function
+
+    ''' <summary>
+    ''' Full knowledge-network analysis report as a JSON string
+    ''' (communities, PageRank, betweenness, hubs, aliases, ontology links).
+    ''' </summary>
+    <ExportAPI("network_report")>
+    Public Function networkReport(kb As GraphModel,
+                                  Optional topN As Integer = 20,
+                                  Optional sampleLimit As Integer = 200) As String
+        If kb Is Nothing Then Return "{}"
+
+        Dim report As KnowledgeNetworkReport = KnowledgeNetworkReportBuilder.Build(kb, topN, sampleLimit)
+        Return report.ToJson()
+    End Function
+
+    ''' <summary>Write the analysis report (JSON + per-node CSV) to disk.</summary>
+    <ExportAPI("save_report")>
+    Public Function saveReport(kb As GraphModel, file As String,
+                               Optional topN As Integer = 20,
+                               Optional sampleLimit As Integer = 200) As String
+        If kb Is Nothing OrElse file.StringEmpty Then Return Nothing
+
+        Dim report As KnowledgeNetworkReport = KnowledgeNetworkReportBuilder.Build(kb, topN, sampleLimit)
+        Call report.Save(file)
+        Return file
+    End Function
+
 End Module

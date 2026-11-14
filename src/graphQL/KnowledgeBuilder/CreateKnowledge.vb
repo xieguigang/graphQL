@@ -51,6 +51,8 @@
 
 Imports System.Runtime.CompilerServices
 Imports Microsoft.VisualBasic.ComponentModel.Collection
+Imports Microsoft.VisualBasic.Data.GraphTheory.Analysis.Similarity
+Imports std = System.Math
 Imports Microsoft.VisualBasic.Data.GraphTheory.Network
 Imports Microsoft.VisualBasic.Data.visualize.Network.Analysis
 Imports Microsoft.VisualBasic.Data.visualize.Network.FileStream.Generic
@@ -124,9 +126,16 @@ Public Module CreateKnowledge
             shareMatrix(v.label) = vector
         Next
 
-        ' 计算一下分位数
+        ' 共享得分已归一化到 [0,1]，直接以分位数作为聚类/分支阈值。
+        ' 旧代码在此处 +1 并把 gt 固定为 1，是原始计数尺度下的经验值，
+        ' 在归一化尺度上会把所有实体对都判为不相似。
         Dim q = shareMatrix.Values.Select(Function(r) r.Values).IteratesALL.GKQuantile
-        Dim alignment As New HubAlignment(shareMatrix, equals:=q.Query(equals) + 1, gt:=1)
+        Dim high As Double = q.Query(equals)
+        Dim low As Double = q.Query(0.25)
+
+        If high <= low Then high = std.Min(1.0, low + 0.1)
+
+        Dim alignment As New HubAlignment(shareMatrix, equals:=high, gt:=low)
         Dim rooTree As BTreeCluster = shareMatrix.Keys.BTreeCluster(alignment)
         Dim poll As New List(Of BTreeCluster)
 
@@ -214,13 +223,47 @@ Public Module CreateKnowledge
     ''' </returns>
     <Extension>
     Public Function getSharedNodes(g As NetworkGraph, hub1 As Node, hub2 As Node) As Double
+        If hub1 Is Nothing OrElse hub2 Is Nothing Then Return 0.0
+
         ' hub1 --- shared --- hub2
         Dim edge1 = hub1.adjacencies.EnumerateAllEdges.Select(Function(link) link.Other(hub1)).ToArray
         Dim edge2 = hub2.adjacencies.EnumerateAllEdges.Select(Function(link) link.Other(hub2)).ToArray
-        Dim shares = edge1.Select(Function(v) v.label).Intersect(edge2.Select(Function(v) v.label)).ToArray
-        Dim n As Integer = shares.Length
 
-        Return n
+        If edge1.Length = 0 OrElse edge2.Length = 0 Then Return 0.0
+
+        Dim labels1 As New HashSet(Of String)(edge1.Select(Function(v) v.label), StringComparer.Ordinal)
+        Dim labels2 As New HashSet(Of String)(edge2.Select(Function(v) v.label), StringComparer.Ordinal)
+        Dim shares As New HashSet(Of String)(labels1, StringComparer.Ordinal)
+        shares.IntersectWith(labels2)
+
+        If shares.Count = 0 Then Return 0.0
+
+        ' Degree-normalized symmetric overlap. The old implementation returned
+        ' the raw shared-neighbour count, which contradicted its own XML doc
+        ' ("length(v) / shares") and made high-degree hubs look similar to
+        ' everything. Jaccard fixes the scale; the rarity term rewards shared
+        ' low-degree neighbours over generic hub neighbours.
+        Dim jaccard As Double = CDbl(shares.Count) /
+                                CDbl(labels1.Count + labels2.Count - shares.Count)
+
+        Dim degrees As New Dictionary(Of String, Double)(StringComparer.Ordinal)
+        For Each v As Node In edge1
+            degrees(v.label) = CDbl(v.degree.In + v.degree.Out)
+        Next
+        For Each v As Node In edge2
+            degrees(v.label) = CDbl(v.degree.In + v.degree.Out)
+        Next
+
+        Dim rarity As Double = 0.0
+        For Each label As String In shares
+            Dim d As Double = 1.0
+            If degrees.ContainsKey(label) Then d = std.Max(1.0, degrees(label))
+            rarity += 1.0 / std.Log(2.0 + d)
+        Next
+        rarity /= CDbl(shares.Count)
+
+        Dim discrimination As Double = SetSimilarity.Saturate(rarity, 0.6)
+        Return SetSimilarity.Clamp01(jaccard * (0.7 + 0.3 * discrimination))
     End Function
 
     <Extension>

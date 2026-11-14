@@ -50,23 +50,60 @@
 
 #End Region
 
+Option Strict On
+Option Explicit On
+Option Infer On
+
+Imports System
+Imports System.Collections.Generic
+Imports Microsoft.VisualBasic.Data.GraphTheory.Analysis.Similarity
 Imports Microsoft.VisualBasic.DataMining.BinaryTree
 
 Public Class HubAlignment : Inherits ComparisonProvider
 
     ReadOnly matrix As Dictionary(Of String, Dictionary(Of String, Double))
 
-    Public Sub New(matrix As Dictionary(Of String, Dictionary(Of String, Double)), equals As Double, gt As Double)
+    ''' <summary>
+    ''' The share matrix now holds normalized [0, 1] similarities rather than
+    ''' raw shared-neighbour counts, so the BTreeCluster thresholds are on a
+    ''' stable scale across graphs of different sizes.
+    ''' </summary>
+    Public Sub New(matrix As Dictionary(Of String, Dictionary(Of String, Double)),
+                   equals As Double, gt As Double)
         MyBase.New(equals, gt)
 
-        Me.matrix = matrix
+        Me.matrix = If(matrix, New Dictionary(Of String, Dictionary(Of String, Double))())
+        Call ClampMatrix(Me.matrix)
+    End Sub
+
+    ''' <summary>Defensively clamp every matrix cell into [0, 1].</summary>
+    Public Shared Sub ClampMatrix(matrix As Dictionary(Of String, Dictionary(Of String, Double)))
+        If matrix Is Nothing Then Return
+
+        For Each row As Dictionary(Of String, Double) In matrix.Values
+            If row Is Nothing Then Continue For
+
+            Dim keys As New List(Of String)(row.Keys)
+            For Each key As String In keys
+                row(key) = SetSimilarity.Clamp01(row(key))
+            Next
+        Next
     End Sub
 
     Public Overrides Function GetSimilarity(x As String, y As String) As Double
-        Return matrix(x)(y)
+        Dim row As Dictionary(Of String, Double) = Nothing
+
+        If Not matrix.TryGetValue(x, row) OrElse row Is Nothing Then Return 0.0
+
+        Dim value As Double = 0.0
+        If row.TryGetValue(y, value) Then Return SetSimilarity.Clamp01(value)
+        Return 0.0
     End Function
 
     Public Overrides Function GetObject(id As String) As Object
-        Return matrix(id)
+        Dim row As Dictionary(Of String, Double) = Nothing
+        If matrix.TryGetValue(id, row) Then Return row
+        Return Nothing
     End Function
+
 End Class

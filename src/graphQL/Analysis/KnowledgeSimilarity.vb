@@ -26,8 +26,9 @@ Public Module KnowledgeSimilarity
         Public Property EdgeCount As Integer
     End Class
 
-    Private Shared ReadOnly cache As New Dictionary(Of GraphModel, CachedView)()
-    Private Shared ReadOnly cacheLock As New Object()
+    ' Module members are implicitly Shared in VB; the keyword is not allowed here.
+    Private ReadOnly cache As New Dictionary(Of GraphModel, CachedView)()
+    Private ReadOnly cacheLock As New Object()
 
     ''' <summary>Drop cached views for a graph (also useful after bulk edits).</summary>
     Public Sub Invalidate(kb As GraphModel)
@@ -72,7 +73,7 @@ Public Module KnowledgeSimilarity
     Public Function GetEngine(kb As GraphModel,
                               Optional categoryWeights As Dictionary(Of String, Double) = Nothing,
                               Optional modelPath As String = Nothing,
-                              Optional threshold As Double = 0.45) As BipartiteSimilarityEngine
+                              Optional threshold As Double = 0.20) As BipartiteSimilarityEngine
         If kb Is Nothing Then Throw New ArgumentNullException(NameOf(kb))
 
         Dim size = kb.size
@@ -110,7 +111,7 @@ Public Module KnowledgeSimilarity
     Public Function SimilarDetail(kb As GraphModel, x As String, y As String,
                                   Optional weights As Dictionary(Of String, Double) = Nothing,
                                   Optional modelPath As String = Nothing,
-                                  Optional threshold As Double = 0.45) As SimilarityDetail
+                                  Optional threshold As Double = 0.20) As SimilarityDetail
         If kb Is Nothing Then Throw New ArgumentNullException(NameOf(kb))
 
         Return GetEngine(kb, weights, modelPath, threshold).ComputeByName(x, y)
@@ -118,7 +119,7 @@ Public Module KnowledgeSimilarity
 
     ''' <summary>Boolean equivalence decision at the configured threshold.</summary>
     Public Function IsEquivalent(kb As GraphModel, x As String, y As String,
-                                Optional threshold As Double = 0.45) As Boolean
+                                Optional threshold As Double = 0.20) As Boolean
         Return SimilarDetail(kb, x, y, Nothing, Nothing, threshold).IsEquivalent
     End Function
 
@@ -140,7 +141,7 @@ Public Module KnowledgeSimilarity
 
     ''' <summary>Discover transitive-closure alias groups with canonical names.</summary>
     Public Function EquivalentGroups(kb As GraphModel,
-                                     Optional threshold As Double = 0.45,
+                                     Optional threshold As Double = 0.20,
                                      Optional weights As Dictionary(Of String, Double) = Nothing,
                                      Optional modelPath As String = Nothing,
                                      Optional significanceIterations As Integer = 0) As List(Of AliasGroup)

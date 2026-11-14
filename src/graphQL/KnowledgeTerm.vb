@@ -53,6 +53,7 @@ Imports System.Runtime.CompilerServices
 Imports System.Text
 Imports graphQL.Graph
 Imports Microsoft.VisualBasic.ComponentModel.Collection
+Imports Microsoft.VisualBasic.Data.NLP
 Imports Microsoft.VisualBasic.ComponentModel.Collection.Generic
 Imports Microsoft.VisualBasic.ComponentModel.DataSourceModel
 Imports Microsoft.VisualBasic.Linq
@@ -108,13 +109,10 @@ Public Module KnowledgeTerm
                      Select score).ToArray
 
                 If key Like KnowledgeTerm.Name Then
-                    ' determine which name is the best common name?
-                    Dim nchars As Double() = (From str As String
-                                              In terms
-                                              Let nc As Integer = str.Length
-                                              Select If(nc < 3, 3 / 8, 6 / nc)).ToArray
-
-                    nice(key) = terms(which.Max(w.Select(Function(wi, i) wi * nchars(i))))
+                    ' 规范名 = 证据权重 × 与其它候选名的共识度 × 平滑长度先验。
+                    ' 旧的 6/nc 启发式强烈偏向短名（例如 H2O 会压过 water），
+                    ' 与知识网络中「最常用名称」的实际语义不符。
+                    nice(key) = terms(which.Max(CommonNameScore(terms, w)))
                 Else
                     nice(key) = terms(which.Max(w))
                 End If
@@ -147,6 +145,43 @@ Public Module KnowledgeTerm
         Next
 
         Return nice
+    End Function
+
+    ''' <summary>
+    ''' Score candidate names by evidence weight, consensus with the other
+    ''' candidate names and a smooth length prior. Unlike the old ``6/nc``
+    ''' heuristic this does not systematically prefer very short strings.
+    ''' </summary>
+    Private Function CommonNameScore(terms As String(), w As Double()) As Double()
+        Dim n As Integer = terms.Length
+        Dim scores(n - 1) As Double
+        Dim normalized(n - 1) As String
+
+        For i As Integer = 0 To n - 1
+            normalized(i) = TermNormalizer.Instance.LooseKey(terms(i))
+        Next
+
+        For i As Integer = 0 To n - 1
+            Dim consensus As Double = 0.0
+            Dim compared As Integer = 0
+
+            For j As Integer = 0 To n - 1
+                If i = j Then Continue For
+                consensus += StringSimilarity.Blend(normalized(i), normalized(j))
+                compared += 1
+            Next
+
+            If compared > 0 Then consensus /= CDbl(compared)
+
+            Dim nameLength As Integer = If(terms(i) Is Nothing, 0, terms(i).Length)
+            Dim lengthPrior As Double = If(nameLength < 3, 0.6,
+                                           1.0 / (1.0 + 0.01 * stdNum.Abs(nameLength - 12)))
+            Dim evidence As Double = If(i < w.Length, stdNum.Max(0.0, w(i)), 0.0)
+
+            scores(i) = evidence * (0.6 + 0.4 * consensus) * lengthPrior
+        Next
+
+        Return scores
     End Function
 
     <Extension>

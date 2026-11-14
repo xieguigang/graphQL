@@ -214,7 +214,7 @@ Namespace Graph
 
         ''' <summary>Explainable equivalence result (metrics, shared attributes, score).</summary>
         Public Function SimilarDetail(x As String, y As String,
-                                      Optional weights As Dictionary(Of String, Double) = Nothing) As Object
+                                      Optional weights As Dictionary(Of String, Double) = Nothing) As Microsoft.VisualBasic.Data.NLP.Knowledge.SimilarityDetail
             Return KnowledgeSimilarity.SimilarDetail(Me, x, y, weights)
         End Function
 

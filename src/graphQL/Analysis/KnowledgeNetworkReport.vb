@@ -93,7 +93,7 @@ Public Module KnowledgeNetworkReportBuilder
                           Optional topN As Integer = 20,
                           Optional sampleLimit As Integer = 200,
                           Optional modelPath As String = Nothing,
-                          Optional threshold As Double = 0.45) As KnowledgeNetworkReport
+                          Optional threshold As Double = 0.20) As KnowledgeNetworkReport
         If kb Is Nothing Then Throw New ArgumentNullException(NameOf(kb))
 
         Dim analysis As NetworkAnalysisResult = KnowledgeSimilarity.AnalyzeNetwork(kb, topN, sampleLimit)
