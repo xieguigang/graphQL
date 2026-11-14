@@ -193,71 +193,29 @@ Namespace Graph
             Next
         End Function
 
-        Public Function Similar(x As String, y As String, Optional weights As Dictionary(Of String, Double) = Nothing) As Double
-            Dim v1 = GetKnowledgeData(x).DoCall(AddressOf getVectorSet)
-            Dim v2 = GetKnowledgeData(y).DoCall(AddressOf getVectorSet)
-            Dim allGroups As String() = v1.Keys _
-                .JoinIterates(v2.Keys) _
-                .Distinct _
-                .ToArray
-            Dim scores As Vector = allGroups _
-                .Select(Function(i)
-                            Return Jaccard(v1.TryGetValue(i), v2.TryGetValue(i))
-                        End Function) _
-                .AsVector
-
-            If weights.IsNullOrEmpty Then
-                Return scores.Average
-            Else
-                ' weighted average
-                Dim w As Vector = allGroups _
-                    .Select(Function(i) weights.TryGetValue(i)) _
-                    .AsVector
-                Dim score As Double = (w * scores).Sum
-
-                Return score
-            End If
+        ''' <summary>
+        ''' Measure the equivalence of two knowledge terms from the shared
+        ''' attributes of their network neighbourhoods.
+        ''' </summary>
+        ''' <remarks>
+        ''' The previous implementation mutated the compared dictionaries by
+        ''' inserting the entity itself as an attribute, double-counted the
+        ''' intersection in the union, truncated every field group to its top 5
+        ''' attributes and used unnormalized weights. All of that is now handled by
+        ''' the reusable weighted engine (see KnowledgeSimilarity), which applies
+        ''' IDF rarity, field-group weights, Adamic-Adar and optional name/semantic
+        ''' clues. The signature and the 0..1 return contract are unchanged so the
+        ''' R# "similarity" export keeps working.
+        ''' </remarks>
+        Public Function Similar(x As String, y As String,
+                                Optional weights As Dictionary(Of String, Double) = Nothing) As Double
+            Return KnowledgeSimilarity.Similar(Me, x, y, weights)
         End Function
 
-        Private Shared Function getVectorSet(list As IEnumerable(Of KnowledgeDescription)) As Dictionary(Of String, Dictionary(Of String, KnowledgeDescription))
-            Return list _
-                .GroupBy(Function(i) i.type) _
-                .ToDictionary(Function(i) i.Key,
-                              Function(i)
-                                  Return topNFactor(i, 5).ToDictionary(Function(j) j.target)
-                              End Function)
-        End Function
-
-        Private Shared Iterator Function topNFactor(list As IGrouping(Of String, KnowledgeDescription), n As Integer) As IEnumerable(Of KnowledgeDescription)
-            Dim keyGroups = list _
-                .GroupBy(Function(i) i.target) _
-                .OrderByDescending(Function(i)
-                                       Return i.Sum(Function(o) o.score)
-                                   End Function) _
-                .ToArray
-
-            For Each group In keyGroups.Take(n)
-                Yield group _
-                    .OrderByDescending(Function(i) i.score) _
-                    .First
-            Next
-        End Function
-
-        Private Function Jaccard(x As Dictionary(Of String, KnowledgeDescription), y As Dictionary(Of String, KnowledgeDescription)) As Double
-            If x.IsNullOrEmpty OrElse y.IsNullOrEmpty Then
-                Return 0
-            Else
-                Call x.Add(x.First.Value.query, x.Values.OrderByDescending(Function(i) i.score).First)
-                Call y.Add(y.First.Value.query, y.Values.OrderByDescending(Function(i) i.score).First)
-            End If
-
-            Dim intersect As String() = x.Keys.Intersect(y.Keys).ToArray
-            Dim intersectScore = intersect.Select(Function(a) x(a).score + y(a).score).Sum
-            Dim unionScore = Aggregate i As KnowledgeDescription
-                             In x.Values.JoinIterates(y.Values)
-                             Into Sum(i.score)
-
-            Return intersectScore / unionScore
+        ''' <summary>Explainable equivalence result (metrics, shared attributes, score).</summary>
+        Public Function SimilarDetail(x As String, y As String,
+                                      Optional weights As Dictionary(Of String, Double) = Nothing) As Object
+            Return KnowledgeSimilarity.SimilarDetail(Me, x, y, weights)
         End Function
 
     End Class

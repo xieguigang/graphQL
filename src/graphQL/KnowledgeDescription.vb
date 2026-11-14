@@ -67,7 +67,28 @@ Public Class KnowledgeDescription
         End Get
     End Property
 
+    ''' <summary>
+    ''' Bounded [0, 1] display / ordering score.
+    ''' </summary>
+    ''' <remarks>
+    ''' Historically this was ``totalMentions * confidence * 10`` for an ``is``
+    ''' relation and was consumed as a similarity component. That value is an
+    ''' unbounded raw count, which distorted comparisons. The new equivalence
+    ''' engine never reads it; the historical value is preserved separately in
+    ''' <see cref="rawScore"/> for callers that still rely on ordering magnitude.
+    ''' </remarks>
     Public ReadOnly Property score As Double
+        Get
+            Dim confidenceFactor As Double = confidence / (1.0 + System.Math.Abs(confidence))
+            Dim mentionFactor As Double = CDbl(totalMentions) / (1.0 + CDbl(totalMentions))
+            Dim relationFactor As Double = If(relationship = Relationship.is, 1.0, 0.85)
+
+            Return confidenceFactor * (0.7 + 0.3 * mentionFactor) * relationFactor
+        End Get
+    End Property
+
+    ''' <summary>Historical unbounded ranking value, kept for compatibility.</summary>
+    Public ReadOnly Property rawScore As Double
         Get
             Return totalMentions * confidence * If(relationship = Relationship.is, 10, 1)
         End Get
