@@ -34,7 +34,7 @@
     <PackageReference Include="SSH.NET" Version="2026.0.0" />
     <PackageReference Include="System.Diagnostics.DiagnosticSource" Version="11.0.0-preview.1.26104.118" />
     <PackageReference Include="System.Security.Permissions" Version="10.0.14" />
-    <PackageReference Include="System.Text.Json" Version="10.0.14" />
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup>
